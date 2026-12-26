@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e88e96225c1f8f5920c921afd341e0a45ea403a8befd167cab0065a7011a9883",
-      "source": {
-        "revision": "5211ec51dc0ac62d61fafef6df596a635965801c",
-        "path": "README.md",
-        "sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96",
-        "authors": [
-          "Living Hell"
-        ],
-        "locator": "Living Hell, MathOverflow 268929, second revision, paragraphs 2 to 5, from the prime power stopping rule through the indented existence question.",
-        "prior_credit": "Living Hell posed this question on MathOverflow on May 3, 2017. Wojowu clarified the equal count requirement. Dugongue later recorded the iteration in Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "Is there a composite integer $n>1$ such that, for every integer $i\\ge 0$,\n$$\\omega(T^i(n))\\ge 2\\,?$$",
@@ -35,7 +23,43 @@
           "title": "每次加上下一个不同素因子个数相同的整数，能否始终避开素数幂",
           "value": "判定这条确定的迭代规则是否有一条始终避开素数幂的轨道。即使能找到很长的有限轨道，仍要判断是否有同一个起点能一直走下去。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Time zero is included. A composite prime power would stop at once. The threshold of two allows exactly two different primes and arbitrary positive multiplicities. The addend must be strictly larger. The factor count can change after addition.",
+        "correspondence": {
+          "conclusion": "A single composite starting integer greater than one avoids prime powers at every nonnegative iterate.",
+          "correspondence": "For an integer exceeding one, being a prime power is equivalent to having exactly one distinct prime divisor. Its square is strictly larger with the same prime divisors, so the defining set is nonempty and the natural infimum selects its least member. Each sum is again greater than one. The formal move is total, but only trajectories that never meet the stopping condition can witness the proposition. The existential quantifier precedes the universal time index.",
+          "definitions": "All numbers are natural numbers. The initial and subsequent states exceed one. Prime divisors form a finite set, so each is counted just once. The index counts additions starting at zero.",
+          "hypotheses": "For any integer $n>1$, let $\\omega(n)$ count its distinct prime divisors. Start at an integer greater than one. Stop on reaching a prime power, including a prime. Otherwise add the least larger integer with the same count. In symbols, put\n$$b(n)=\\min\\{m\\in\\mathbb N:m>n,\\ \\omega(m)=\\omega(n)\\},\\qquad T(n)=n+b(n).$$\nAt each step recompute the count from the current integer. Write $T^0(n)=n$ and $T^{i+1}(n)=T(T^i(n))$.",
+          "reviewer": "site-review-lk4BGjbSUciGcJehaONqIJUslaL_eYL0tzR0sTdQZtU",
+          "scope": "Time zero is included. A composite prime power would stop at once. The threshold of two allows exactly two different primes and arbitrary positive multiplicities. The addend must be strictly larger. The factor count can change after addition.",
+          "source_statement": "Is there a composite integer $n>1$ such that, for every integer $i\\ge 0$,\n$$\\omega(T^i(n))\\ge 2\\,?$$"
+        },
+        "dependencies": "Natural numbers, finite sets of prime divisors, the least element of a nonempty set of natural numbers and function iteration.",
+        "domains": "All numbers are natural numbers. The initial and subsequent states exceed one. Prime divisors form a finite set, so each is counted just once. The index counts additions starting at zero.",
+        "evidence": {
+          "audit_sha256": "3d125bbf618f3529c108a13a2fd12ff7714ded746c7421e6e526ee718a2b0df8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47e23f3105c576f0bb3ecf159bb74875ad2f02dfce669df2b28a1df2bc82bd05"
+        },
+        "nonvacuity": "Twelve meets the starting conditions, has two distinct prime divisors and permits three additions before reaching 109. Four is composite but already a prime power, so its run stops at time zero.",
+        "preparer": "site-publication-5211ec51dc0ac62d61fafef6df596a635965801c",
+        "reviewer": "site-review-lk4BGjbSUciGcJehaONqIJUslaL_eYL0tzR0sTdQZtU",
+        "source_sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96",
+        "target_digest": "e88e96225c1f8f5920c921afd341e0a45ea403a8befd167cab0065a7011a9883"
+      },
+      "source": {
+        "authors": [
+          "Living Hell"
+        ],
+        "locator": "Living Hell, MathOverflow 268929, second revision, paragraphs 2 to 5, from the prime power stopping rule through the indented existence question.",
+        "path": "README.md",
+        "prior_credit": "Living Hell posed this question on MathOverflow on May 3, 2017. Wojowu clarified the equal count requirement. Dugongue later recorded the iteration in Open Math Agents.",
+        "revision": "5211ec51dc0ac62d61fafef6df596a635965801c",
+        "sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96"
+      },
+      "state": "ready",
+      "target_digest": "e88e96225c1f8f5920c921afd341e0a45ea403a8befd167cab0065a7011a9883"
     }
   }
 }
