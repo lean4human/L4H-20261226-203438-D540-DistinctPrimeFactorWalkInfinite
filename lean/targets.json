@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-203438-D540-DistinctPrimeFactorWalkInfinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e88e96225c1f8f5920c921afd341e0a45ea403a8befd167cab0065a7011a9883",
+      "source": {
+        "revision": "5211ec51dc0ac62d61fafef6df596a635965801c",
+        "path": "README.md",
+        "sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96",
+        "authors": [
+          "Living Hell"
+        ],
+        "locator": "Living Hell, MathOverflow 268929, second revision, paragraphs 2 to 5, from the prime power stopping rule through the indented existence question.",
+        "prior_credit": "Living Hell posed this question on MathOverflow on May 3, 2017. Wojowu clarified the equal count requirement. Dugongue later recorded the iteration in Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a composite integer $n>1$ such that, for every integer $i\\ge 0$,\n$$\\omega(T^i(n))\\ge 2\\,?$$",
+          "title": "Can repeated addition of the next integer with the same number of distinct prime factors avoid every prime power?",
+          "value": "Decide whether this deterministic rule has a trajectory avoiding all prime powers. Long finite runs leave open whether a single starting value works for every step."
+        },
+        "zh": {
+          "statement": "是否存在合数 $n>1$，使得对每个整数 $i\\ge 0$ 都有\n$$\\omega(T^i(n))\\ge 2\\,?$$",
+          "title": "每次加上下一个不同素因子个数相同的整数，能否始终避开素数幂",
+          "value": "判定这条确定的迭代规则是否有一条始终避开素数幂的轨道。即使能找到很长的有限轨道，仍要判断是否有同一个起点能一直走下去。"
+        }
+      }
+    }
+  }
 }
