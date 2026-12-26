@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "natural number $>1$",
+      "id": "domain",
+      "lean_fragment": "1 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "composite number",
+      "id": "composite",
+      "lean_fragment": "¬ Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "different prime factors",
+      "id": "count",
+      "lean_fragment": "n.primeFactors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "next number",
+      "id": "order",
+      "lean_fragment": "n < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the next number",
+      "id": "least",
+      "lean_fragment": "sInf {m : ℕ | n < m ∧ distinctPrimeCount m = distinctPrimeCount n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "which also has $k$ dpf",
+      "id": "same",
+      "lean_fragment": "distinctPrimeCount m = distinctPrimeCount n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "we add to that number",
+      "id": "add",
+      "lean_fragment": "n + matchingSuccessor n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We continue in this way",
+      "id": "repeat",
+      "lean_fragment": "matchingMove^[i] n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k \\geq2$ different prime factors",
+      "id": "stop",
+      "lean_fragment": "2 ≤ distinctPrimeCount",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least one composite number",
+      "id": "initial",
+      "lean_fragment": "∃ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this game is never over",
+      "id": "forever",
+      "lean_fragment": "∀ i : ℕ, 2 ≤ distinctPrimeCount (matchingMove^[i] n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5211ec51dc0ac62d61fafef6df596a635965801c",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether this deterministic rule has a trajectory avoiding all prime powers. Long finite runs leave open whether a single starting value works for every step.",
+      "credit": "Living Hell posed this question on MathOverflow on May 3, 2017. Wojowu clarified the equal count requirement. Dugongue later recorded the iteration in Open Math Agents.",
+      "motivation": "At 26 the addend must be 28. The intervening 27 has only one distinct prime divisor. The run from twelve ends at 109. Could a different start keep the count at two or more forever?",
+      "statement": "Is there a composite integer $n>1$ such that, for every integer $i\\ge 0$,\n$$\\omega(T^i(n))\\ge 2\\,?$$",
+      "title": "Can repeated addition of the next integer with the same number of distinct prime factors avoid every prime power?"
+    },
+    "zh": {
+      "contribution": "判定这条确定的迭代规则是否有一条始终避开素数幂的轨道。即使能找到很长的有限轨道，仍要判断是否有同一个起点能一直走下去。",
+      "credit": "Living Hell 于 2017 年 5 月 3 日在 MathOverflow 提出此问题。Wojowu 在评论中说明了素因子个数相同这一要求。Dugongue 后来在 Open Math Agents 中记录了这条迭代规则。",
+      "motivation": "从 26 出发，下一步要加 28，因为中间的 27 只有一种素因子。从 12 出发的过程在 109 停下。换一个起点，能否让每一步的不同素因子个数都至少为二？",
+      "statement": "是否存在合数 $n>1$，使得对每个整数 $i\\ge 0$ 都有\n$$\\omega(T^i(n))\\ge 2\\,?$$",
+      "title": "每次加上下一个不同素因子个数相同的整数，能否始终避开素数幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-203438-D540-DistinctPrimeFactorWalkInfinite",
+  "review_scope": {
+    "boundary_cases": "Time zero is included. A composite prime power would stop at once. The threshold of two allows exactly two different primes and arbitrary positive multiplicities. The addend must be strictly larger. The factor count can change after addition.",
+    "correspondence": {
+      "conclusion": "A single composite starting integer greater than one avoids prime powers at every nonnegative iterate.",
+      "correspondence": "For an integer exceeding one, being a prime power is equivalent to having exactly one distinct prime divisor. Its square is strictly larger with the same prime divisors, so the defining set is nonempty and the natural infimum selects its least member. Each sum is again greater than one. The formal move is total, but only trajectories that never meet the stopping condition can witness the proposition. The existential quantifier precedes the universal time index.",
+      "definitions": "All numbers are natural numbers. The initial and subsequent states exceed one. Prime divisors form a finite set, so each is counted just once. The index counts additions starting at zero.",
+      "hypotheses": "For any integer $n>1$, let $\\omega(n)$ count its distinct prime divisors. Start at an integer greater than one. Stop on reaching a prime power, including a prime. Otherwise add the least larger integer with the same count. In symbols, put\n$$b(n)=\\min\\{m\\in\\mathbb N:m>n,\\ \\omega(m)=\\omega(n)\\},\\qquad T(n)=n+b(n).$$\nAt each step recompute the count from the current integer. Write $T^0(n)=n$ and $T^{i+1}(n)=T(T^i(n))$.",
+      "reviewer": "site-review-lk4BGjbSUciGcJehaONqIJUslaL_eYL0tzR0sTdQZtU",
+      "scope": "Time zero is included. A composite prime power would stop at once. The threshold of two allows exactly two different primes and arbitrary positive multiplicities. The addend must be strictly larger. The factor count can change after addition.",
+      "source_statement": "Is there a composite integer $n>1$ such that, for every integer $i\\ge 0$,\n$$\\omega(T^i(n))\\ge 2\\,?$$"
+    },
+    "dependencies": "Natural numbers, finite sets of prime divisors, the least element of a nonempty set of natural numbers and function iteration.",
+    "domains": "All numbers are natural numbers. The initial and subsequent states exceed one. Prime divisors form a finite set, so each is counted just once. The index counts additions starting at zero.",
+    "nonvacuity": "Twelve meets the starting conditions, has two distinct prime divisors and permits three additions before reaching 109. Four is composite but already a prime power, so its run stops at time zero.",
+    "preparer": "site-publication-5211ec51dc0ac62d61fafef6df596a635965801c",
+    "reviewer": "site-review-lk4BGjbSUciGcJehaONqIJUslaL_eYL0tzR0sTdQZtU",
+    "source_sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96",
+    "target_digest": "e88e96225c1f8f5920c921afd341e0a45ea403a8befd167cab0065a7011a9883"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Living Hell"
+    ],
+    "locator": "Living Hell, MathOverflow 268929, second revision, paragraphs 2 to 5, from the prime power stopping rule through the indented existence question.",
+    "path": "README.md",
+    "prior_credit": "Living Hell posed this question on MathOverflow on May 3, 2017. Wojowu clarified the equal count requirement. Dugongue later recorded the iteration in Open Math Agents.",
+    "revision": "5211ec51dc0ac62d61fafef6df596a635965801c",
+    "sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96"
+  },
+  "source_digest": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96",
+  "sources": {
+    "README.md": {
+      "sha256": "941f7ac2e743cff9032ae03e03c39eed7b0246d9e5213b0f9df84f650101ba96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.PrimeFin\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Logic.Function.Iterate\n\ndef distinctPrimeCount (n : ℕ) : ℕ := n.primeFactors.card\n\nnoncomputable def matchingSuccessor (n : ℕ) : ℕ :=\n  sInf {m : ℕ | n < m ∧ distinctPrimeCount m = distinctPrimeCount n}\n\nnoncomputable def matchingMove (n : ℕ) : ℕ :=\n  n + matchingSuccessor n\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 1 < n ∧ ¬ Nat.Prime n ∧\n    ∀ i : ℕ, 2 ≤ distinctPrimeCount (matchingMove^[i] n)\n",
+    "state": "preparing",
+    "target_digest": "e88e96225c1f8f5920c921afd341e0a45ea403a8befd167cab0065a7011a9883"
+  },
+  "target_id": "proposition"
+}
